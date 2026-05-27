@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN SYSTEM — CSS VARIABLES
+   Mintlify-inspired Developer Command Center
+   ============================================================ */
+
+:root {
+  /* Core */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --scratchpad-bg: #f5f6f8;
+
+  /* Accent: Teal Green */
+  --accent: #0d9373;
+  --accent-hover: #0b7a60;
+  --accent-muted: rgba(13, 147, 115, 0.1);
+
+  /* Semantic Status */
+  --status-success: #10b981;
+  --status-error: #ef4444;
+  --status-warning: #f59e0b;
+
+  /* Widget elevation */
+  --widget-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  /* Grid background pattern */
+  --grid-dot: rgba(13, 147, 115, 0.06);
+}
+
+.dark {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --text: #f9fafb;
+  --text-muted: #9ca3af;
+  --border: #2d3748;
+  --scratchpad-bg: #1a1d27;
+
+  --accent: #0d9373;
+  --accent-hover: #0faa87;
+  --accent-muted: rgba(13, 147, 115, 0.15);
+
+  --widget-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+
+  --grid-dot: rgba(13, 147, 115, 0.08);
+}
+
+/* ============================================================
+   BASE RESETS & GLOBALS
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* Dashboard is full-screen, no scroll on body */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   WIDGET BASE STYLES
+   ============================================================ */
+
+.widget-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--widget-shadow);
+  padding: 16px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 150ms ease;
+}
+
+.widget-card:hover {
+  border-color: color-mix(in srgb, var(--border) 60%, var(--accent));
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.widget-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   SCRATCHPAD WIDGET OVERRIDES
+   ============================================================ */
+
+.scratchpad-container {
+  background-color: var(--scratchpad-bg);
+  border-radius: 0;
+  font-family: 'Fira Code', 'Fira Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.scratchpad-textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--text);
+  caret-color: var(--accent);
+}
+
+/* ============================================================
+   STATUS BADGE UTILITIES
+   ============================================================ */
+
+.status-success {
+  color: var(--status-success);
+}
+.status-error {
+  color: var(--status-error);
+}
+.status-warning {
+  color: var(--status-warning);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot-success {
+  background-color: var(--status-success);
+}
+.status-dot-error {
+  background-color: var(--status-error);
+}
+.status-dot-warning {
+  background-color: var(--status-warning);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ============================================================
+   REACT-GRID-LAYOUT DRAG HANDLE OVERRIDES
+   ============================================================ */
+
+.react-grid-item.react-draggable-dragging {
+  opacity: 0.85;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.24) !important;
+  transform-origin: center;
+}
+
+.react-grid-item > .react-resizable-handle {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+
+.react-resizable-handle::after {
+  border-color: var(--accent) !important;
+}
+
+/* ============================================================
+   SCROLLBAR STYLES
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ============================================================
+   DASHBOARD BACKGROUND
+   ============================================================ */
+
+.dashboard-bg {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ============================================================
+   REACT-GRID-LAYOUT OVERRIDES
+   ============================================================ */
+
+.react-grid-item {
+  transition: none !important; /* Remove default transitions — feels sluggish */
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: var(--accent-muted) !important;
+  border: 1px dashed var(--accent) !important;
+  border-radius: 8px !important;
+  opacity: 1 !important;
+}
+
+.react-grid-item.react-draggable-dragging {
+  opacity: 0.9;
+  z-index: 100;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Resize handle — bottom-right corner */
+.react-resizable-handle {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.react-grid-item:hover .react-resizable-handle {
+  opacity: 1;
+}
+
+.react-resizable-handle-se {
+  bottom: 4px !important;
+  right: 4px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.react-resizable-handle-se::after {
+  border-color: var(--accent) !important;
+  border-width: 0 2px 2px 0 !important;
+  width: 7px !important;
+  height: 7px !important;
+}
+
+/* Drag cursor on the handle */
+.widget-drag-handle {
+  cursor: grab;
+}
+.widget-drag-handle:active {
+  cursor: grabbing;
+}
